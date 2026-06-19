@@ -1,0 +1,32 @@
+[project]
+name = "causal-health-postdoc"
+version = "0.1.0"
+description = "Interactive Causal AI for Health demo with Polars, uncertainty, selection bias, and Gradio."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "gradio>=4.44.0",
+    "numpy>=1.26.0",
+    "pandas>=2.2.0",
+    "plotly>=5.24.0",
+    "polars>=1.8.0",
+    "pyarrow>=16.0.0",
+    "scikit-learn>=1.5.0",
+    "urllib3>=2.2.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.3.0",
+]
+
+[project.scripts]
+causal-health-demo = "causal_health_postdoc.app:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
